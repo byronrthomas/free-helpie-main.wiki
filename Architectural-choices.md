@@ -25,4 +25,10 @@ In order to maintain trust we don't want to have a breach. The last thing we wan
 We should not spin up our own DB instances (e.g. deploy our own container containing MongoDb) or other infra for anything that could be hosted by the cloud provider. Fits with using as much of the cloud as naturally as possible. This would mean e.g. that we use AWS RDS directly.
 
 ## Relational DB for storing most data
-Realistically we are not Google scale and don't require some super-duper data-store in the first instance. However, we do have quite complicated search requirements. This fits most naturally with a relational DB. NoSQL stores would be possible but we'd have to supplement their indexing capabilities or use them in a somewhat complicated way - this goes against the principle of choosing the most natural solutions. The vast majority of devs who've worked server-side will be comfortable with a SQL database.
+Realistically we are not Google scale and don't require some super-duper data-store in the first instance. However, we do have quite complicated search requirements. This fits most naturally with a relational DB. NoSQL stores would be possible but we'd have to supplement their indexing capabilities or use them in a somewhat complicated way - this goes against the principle of choosing the most natural solutions. 
+* This is the most natural choice for representing this data - it is necessarily relational and most of the code complexity required is around querying
+* By choosing the RDMS approach we can have more complexity handled by code we don't own
+* Hosted RDBMS should be expected to scale up to a reasonably successful site - might need caching / denormalisation at some point down the road
+* The vast majority of devs who've worked server-side will be comfortable with a SQL database, they should see this as something that they can instantly recognise and understand
+* Advantages of RDBMS are having a strong data model which takes less of the impetus away from the app back-end to ensure consistency etc, and powerful querying
+* Disadvantages are inflexibility of data model and difficulty of changing - however using tools to manage this like knex can arguably work around this, although it does rely on discipline of devs somewhat
