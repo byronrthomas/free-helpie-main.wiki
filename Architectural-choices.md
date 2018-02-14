@@ -2,7 +2,7 @@
 SPAs are a popular choice for web app GUIs these days, as are responsive for the user, and put all of the GUI logic into a single place. Vue.js is a well-respected framework for SPAs with a similar reactivity system to React.js, which is another common choice on the street. It is easy to integrate Vue.js with other plain javascript code, and arguably all of the syntax is just standard JS with some HTML templating, so it is likely that somebody off the street would be able to work with it quickly.
 
 ## REST API on the back-end
-This almost goes without saying, but in keeping with the[guiding principles](https://github.com/byronrthomas/free-helpie-main/wiki/outline_of_site) we should stick to standard meanings of the HTTP verbs and ensure that single endpoints represent well defined data items that are decoupled from each other to ensure the simplicity of the site.
+This almost goes without saying, but in keeping with the [guiding principles](https://github.com/byronrthomas/free-helpie-main/wiki/outline-of-site) we should stick to standard meanings of the HTTP verbs and ensure that single endpoints represent well defined data items that are decoupled from each other to ensure the simplicity of the site.
 
 <https://blog.mwaysolutions.com/2014/06/05/10-best-practices-for-better-restful-api> is also a useful reference for advice on REST style.
 
